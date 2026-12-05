@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - STB BANK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📞</text></svg>">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🏦</div>
+                <div>
+                    <div class="logo-text">STB <span>BANK</span></div>
+                    <span class="logo-sub">La banque qui pense à vous</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="cartes.html">Cartes</a>
+                <a href="offres.html">Offres & Crédits</a>
+                <a href="stdirect.html">STB Direct</a>
+                <a href="simulateur.html">Simulateur</a>
+                <a href="ticket.html">File d'attente</a>
+                <a href="rendezvous.html">Rendez-vous</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" style="padding-top:3rem;">
+            <div class="section-header fade-up">
+                <span class="badge">📞 Contact</span>
+                <h2>Nous <span>contacter</span></h2>
+                <p>Une question ? Un projet ? N'hésitez pas à nous contacter</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+                <!-- Informations -->
+                <div>
+                    <div class="card" style="padding:2rem;">
+                        <h3 style="color:var(--stb-blue);margin-bottom:1.5rem;">📍 Nous trouver</h3>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <span class="icon">📞</span>
+                                <div>
+                                    <div style="font-weight:600;">Téléphone</div>
+                                    <div style="color:var(--stb-gray-dark);">+216 71 23 28 99</div>
+                                    <div style="color:var(--stb-gray-dark);">+216 71 23 50 28</div>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="icon">✉️</span>
+                                <div>
+                                    <div style="font-weight:600;">Email</div>
+                                    <div style="color:var(--stb-gray-dark);">contact@stbmanager.com</div>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="icon">📍</span>
+                                <div>
+                                    <div style="font-weight:600;">Adresse</div>
+                                    <div style="color:var(--stb-gray-dark);">34, Rue Hédi Karray, Centre Urbain Nord</div>
+                                    <div style="color:var(--stb-gray-dark);">1082 Tunis</div>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="icon">🕐</span>
+                                <div>
+                                    <div style="font-weight:600;">Horaires</div>
+                                    <div style="color:var(--stb-gray-dark);">Lundi - Vendredi : 8:00 - 12:00 / 13:00 - 17:00</div>
+                                    <div style="color:var(--stb-gray-dark);">Samedi - Dimanche : Fermé</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding:2rem;background:var(--stb-blue-gradient);color:white;text-align:center;">
+                        <h3 style="color:white;margin-bottom:0.5rem;">📱 STB Direct</h3>
+                        <p style="opacity:0.8;">Téléchargez nos applications mobiles</p>
+                        <div style="display:flex;gap:1rem;justify-content:center;margin-top:1rem;flex-wrap:wrap;">
+                            <a href="https://play.google.com/store/apps/details?id=app.stb.stbdirect&pcampaignid=web_share" target="_blank" class="btn btn-primary" style="background:var(--stb-white);color:var(--stb-blue);padding:0.5rem 1.5rem;">📲 Google Play</a>
+                            <a href="#" class="btn btn-secondary" style="border-color:var(--stb-white);padding:0.5rem 1.5rem;">📲 App Store</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire -->
+                <div class="card" style="padding:2rem;">
+                    <h3 style="color:var(--stb-blue);margin-bottom:1.5rem;">✉️ Envoyer un message</h3>
+                    <form id="contactForm" onsubmit="submitContact(event)">
+                        <div class="form-group">
+                            <label for="contactNom">Nom complet *</label>
+                            <input type="text" id="contactNom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email *</label>
+                            <input type="email" id="contactEmail" placeholder="votre@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Téléphone</label>
+                            <input type="tel" id="contactPhone" placeholder="99 999 999">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSujet">Sujet *</label>
+                            <select id="contactSujet" required>
+                                <option value="">-- Sélectionnez un sujet --</option>
+                                <option value="Information">ℹ️ Demande d'information</option>
+                                <option value="Carte">💳 Carte bancaire</option>
+                                <option value="Credit">💰 Crédit</option>
+                                <option value="Compte">🏦 Ouverture de compte</option>
+                                <option value="Reclamation">📋 Réclamation</option>
+                                <option value="Autre">📌 Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message *</label>
+                            <textarea id="contactMessage" placeholder="Votre message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;padding:1rem;">📤 Envoyer</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="card" style="padding:2rem;margin-top:2rem;">
+                <h3 style="color:var(--stb-blue);margin-bottom:1rem;">🗺️ Plan d'accès</h3>
+                <div style="border-radius:var(--radius-sm);overflow:hidden;height:300px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:var(--stb-gray-dark);">
+                    <div style="text-align:center;">
+                        <span style="font-size:3rem;display:block;">🗺️</span>
+                        <p>34, Rue Hédi Karray, Centre Urbain Nord</p>
+                        <p style="font-size:0.9rem;">1082 Tunis</p>
+                        <p style="font-size:0.8rem;opacity:0.7;">(Carte Google Maps à intégrer)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>🏦 STB BANK</h4>
+                <p style="opacity:0.7;font-size:0.9rem;">"Jamais une banque n'a autant fait pour son pays"</p>
+            </div>
+            <div>
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="cartes.html">💳 Cartes</a></li>
+                    <li><a href="offres.html">📊 Offres & Crédits</a></li>
+                    <li><a href="stdirect.html">📱 STB Direct</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="ticket.html">🎫 File d'attente</a></li>
+                    <li><a href="rendezvous.html">📅 Rendez-vous</a></li>
+                    <li><a href="contact.html">📞 Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>📞 +216 71 23 28 99</li>
+                    <li>✉️ contact@stbmanager.com</li>
+                    <li>📍 34, Rue Hédi Karray, Tunis</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="current-year">2026</span> STB BANK. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function submitContact(event) {
+            event.preventDefault();
+
+            const nom = document.getElementById('contactNom').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
+            const sujet = document.getElementById('contactSujet').value;
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!nom || !email || !sujet || !message) {
+                showToast('⚠️ Veuillez remplir tous les champs obligatoires.', 'error');
+                return;
+            }
+
+            // Sauvegarder le message dans localStorage
+            const contacts = getData('stb_contacts') || [];
+            contacts.push({
+                id: generateId(),
+                nom: nom,
+                email: email,
+                telephone: phone,
+                sujet: sujet,
+                message: message,
+                date: new Date().toISOString()
+            });
+            setData('stb_contacts', contacts);
+
+            showToast('✅ Votre message a été envoyé avec succès !', 'success');
+
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</body>
+</html>

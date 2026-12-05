@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STB Direct - Expérience Digitale STB BANK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🏦</div>
+                <div>
+                    <div class="logo-text">STB <span>BANK</span></div>
+                    <span class="logo-sub">La banque qui pense à vous</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="cartes.html">Cartes</a>
+                <a href="offres.html">Offres & Crédits</a>
+                <a href="stdirect.html" class="active">STB Direct</a>
+                <a href="simulateur.html">Simulateur</a>
+                <a href="ticket.html">File d'attente</a>
+                <a href="rendezvous.html">Rendez-vous</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO STB DIRECT ==================== -->
+        <section style="background:var(--stb-blue-gradient);padding:4rem 2rem;text-align:center;color:white;">
+            <div style="max-width:800px;margin:0 auto;">
+                <span style="font-size:4rem;display:block;margin-bottom:1rem;">📱</span>
+                <h1 style="font-size:3rem;margin-bottom:0.5rem;">STB Direct</h1>
+                <p style="font-size:1.3rem;opacity:0.9;">Votre nouvelle <strong style="color:var(--stb-gold);">expérience digitale</strong></p>
+                <p style="opacity:0.8;max-width:600px;margin:1rem auto;">Un ensemble d'applications digitales téléchargeables gratuitement, conçu sur mesure pour vous accompagner au quotidien.</p>
+                <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+                    <a href="https://play.google.com/store/apps/details?id=app.stb.stbdirect&pcampaignid=web_share" target="_blank" class="btn btn-primary" style="background:var(--stb-white);color:var(--stb-blue);">📲 Télécharger sur Google Play</a>
+                    <a href="#" class="btn btn-secondary" style="border-color:var(--stb-white);">📲 Télécharger sur App Store</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== APPLICATIONS ==================== -->
+        <section class="section">
+            <div class="section-header fade-up">
+                <span class="badge">📱 Applications</span>
+                <h2>Un écosystème <span>digital</span> complet</h2>
+                <p>Découvrez nos applications mobiles conçues pour simplifier votre quotidien bancaire</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;">
+
+                <!-- DigiOPA -->
+                <div class="card-item fade-up delay-1" style="cursor:default;">
+                    <div class="card-image" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);">
+                        <span style="font-size:4rem;">📱</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>DigiOPA</h3>
+                        <div class="sub" style="color:var(--stb-gold);">Transferts reçus en devises</div>
+                        <p>Application mobile permettant de gérer et de suivre l'ensemble de vos dossiers de transferts reçus en devises par compte.</p>
+                        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #f0f0f0;">
+                            <p style="font-size:0.85rem;color:var(--stb-gray-dark);"><strong>Fonctionnalités :</strong></p>
+                            <ul style="list-style:none;padding:0;font-size:0.85rem;">
+                                <li>✅ Consulter l'historique de vos dossiers OPA</li>
+                                <li>✅ Notifications instantanées d'arrivée des fonds</li>
+                                <li>✅ Télécharger des fichiers (attestation, Swift...)</li>
+                                <li>✅ Suivi en temps réel des transferts</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <a href="https://play.google.com/store/apps/details?id=app.stb.stbdirect&pcampaignid=web_share" target="_blank" class="btn btn-primary" style="padding:0.4rem 1rem;font-size:0.8rem;">📲 Télécharger</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DigiCarte -->
+                <div class="card-item fade-up delay-2" style="cursor:default;">
+                    <div class="card-image" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb);">
+                        <span style="font-size:4rem;">💳</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>DigiCarte</h3>
+                        <div class="sub" style="color:var(--stb-gold);">Gestion des cartes</div>
+                        <p>Application permettant de gérer l'ensemble de vos cartes STB à distance en toute sécurité.</p>
+                        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #f0f0f0;">
+                            <p style="font-size:0.85rem;color:var(--stb-gray-dark);"><strong>Fonctionnalités :</strong></p>
+                            <ul style="list-style:none;padding:0;font-size:0.85rem;">
+                                <li>✅ Bloquer/Débloquer votre carte à distance</li>
+                                <li>✅ Modifier les plafonds (GAB & TPE)</li>
+                                <li>✅ Consulter votre extrait de compte</li>
+                                <li>✅ Recharger des cartes prépayées</li>
+                                <li>✅ Géolocaliser les GABs STB</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <a href="https://play.google.com/store/apps/details?id=app.stb.stbdirect&pcampaignid=web_share" target="_blank" class="btn btn-primary" style="padding:0.4rem 1rem;font-size:0.8rem;">📲 Télécharger</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DigiEpargne -->
+                <div class="card-item fade-up delay-3" style="cursor:default;">
+                    <div class="card-image" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);">
+                        <span style="font-size:4rem;">🏦</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>DigiEpargne</h3>
+                        <div class="sub" style="color:var(--stb-gold);">Suivi du compte épargne</div>
+                        <p>Application simple permettant le suivi de votre compte Épargne à tout moment.</p>
+                        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #f0f0f0;">
+                            <p style="font-size:0.85rem;color:var(--stb-gray-dark);"><strong>Fonctionnalités :</strong></p>
+                            <ul style="list-style:none;padding:0;font-size:0.85rem;">
+                                <li>✅ Consulter le solde en temps réel</li>
+                                <li>✅ Suivre les dernières opérations</li>
+                                <li>✅ Épargner les excédents de votre compte chèque</li>
+                                <li>✅ Bloquer/Débloquer votre compte Épargne</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <a href="https://play.google.com/store/apps/details?id=app.stb.stbdirect&pcampaignid=web_share" target="_blank" class="btn btn-primary" style="padding:0.4rem 1rem;font-size:0.8rem;">📲 Télécharger</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DigiOPD -->
+                <div class="card-item fade-up delay-4" style="cursor:default;">
+                    <div class="card-image" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7);">
+                        <span style="font-size:4rem;">🌍</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>DigiOPD</h3>
+                        <div class="sub" style="color:var(--stb-gold);">Transferts émis en devises</div>
+                        <p>Application permettant le suivi et la gestion de vos dossiers de transfert émis en devises.</p>
+                        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #f0f0f0;">
+                            <p style="font-size:0.85rem;color:var(--stb-gray-dark);"><strong>Fonctionnalités :</strong></p>
+                            <ul style="list-style:none;padding:0;font-size:0.85rem;">
+                                <li>✅ Initier vos dossiers OPD</li>
+                                <li>✅ Consulter l'historique de vos transferts</li>
+                                <li>✅ Recevoir une copie du Swift de paiement</li>
+                                <li>✅ Tracker votre transfert jusqu'au crédit final</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <a href="https://play.google.com/store/apps/details?id=app.stb.stbdirect&pcampaignid=web_share" target="_blank" class="btn btn-primary" style="padding:0.4rem 1rem;font-size:0.8rem;">📲 Télécharger</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== POURQUOI STB DIRECT ==================== -->
+        <section class="section" style="background:var(--stb-gray);border-radius:var(--radius-lg);padding:3rem 2rem;margin:0 2rem;">
+            <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;text-align:center;">
+                <div>
+                    <span style="font-size:3rem;display:block;">💡</span>
+                    <h3 style="color:var(--stb-blue);margin-top:0.5rem;">Innovation</h3>
+                    <p style="color:var(--stb-gray-dark);">Des applications à la pointe de la technologie pour une expérience bancaire moderne</p>
+                </div>
+                <div>
+                    <span style="font-size:3rem;display:block;">🔒</span>
+                    <h3 style="color:var(--stb-blue);margin-top:0.5rem;">Sécurité</h3>
+                    <p style="color:var(--stb-gray-dark);">Des transactions sécurisées et une protection renforcée de vos données</p>
+                </div>
+                <div>
+                    <span style="font-size:3rem;display:block;">⏰</span>
+                    <h3 style="color:var(--stb-blue);margin-top:0.5rem;">Disponibilité 24/7</h3>
+                    <p style="color:var(--stb-gray-dark);">Accédez à vos services bancaires à tout moment, où que vous soyez</p>
+                </div>
+                <div>
+                    <span style="font-size:3rem;display:block;">🎯</span>
+                    <h3 style="color:var(--stb-blue);margin-top:0.5rem;">Personnalisation</h3>
+                    <p style="color:var(--stb-gray-dark);">Des applications adaptées à vos besoins spécifiques et à votre profil</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TÉLÉCHARGEMENT ==================== -->
+        <section class="section" style="text-align:center;">
+            <div class="section-header fade-up">
+                <span class="badge">📲 Télécharger</span>
+                <h2>STB Direct est <span>disponible</span> partout</h2>
+                <p>Téléchargez gratuitement nos applications sur votre smartphone</p>
+            </div>
+            <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;">
+                <a href="https://play.google.com/store/apps/details?id=app.stb.stbdirect&pcampaignid=web_share" target="_blank" class="btn btn-primary" style="padding:1rem 2.5rem;font-size:1.1rem;">
+                    📲 Google Play
+                </a>
+                <a href="#" class="btn btn-gold" style="padding:1rem 2.5rem;font-size:1.1rem;">
+                    📲 App Store
+                </a>
+            </div>
+            <p style="margin-top:1.5rem;color:var(--stb-gray-dark);font-size:0.9rem;">
+                Applications disponibles gratuitement sur Android et iOS
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>🏦 STB BANK</h4>
+                <p style="opacity:0.7;font-size:0.9rem;">"Jamais une banque n'a autant fait pour son pays"</p>
+            </div>
+            <div>
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="cartes.html">💳 Cartes</a></li>
+                    <li><a href="offres.html">📊 Offres & Crédits</a></li>
+                    <li><a href="stdirect.html">📱 STB Direct</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="ticket.html">🎫 File d'attente</a></li>
+                    <li><a href="rendezvous.html">📅 Rendez-vous</a></li>
+                    <li><a href="contact.html">📞 Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>📞 +216 71 23 28 99</li>
+                    <li>✉️ contact@stbmanager.com</li>
+                    <li>📍 34, Rue Hédi Karray, Tunis</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="current-year">2026</span> STB BANK. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

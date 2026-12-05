@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prendre rendez-vous - STB BANK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🏦</div>
+                <div>
+                    <div class="logo-text">STB <span>BANK</span></div>
+                    <span class="logo-sub">La banque qui pense à vous</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="cartes.html">Cartes</a>
+                <a href="offres.html">Offres & Crédits</a>
+                <a href="stdirect.html">STB Direct</a>
+                <a href="simulateur.html">Simulateur</a>
+                <a href="ticket.html">File d'attente</a>
+                <a href="rendezvous.html" class="active">Rendez-vous</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" style="padding-top:3rem;">
+            <div class="section-header fade-up">
+                <span class="badge">📅 Rendez-vous</span>
+                <h2>Prenez <span>rendez-vous</span> avec un conseiller</h2>
+                <p>Planifiez votre rendez-vous en quelques clics</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+                <!-- Formulaire -->
+                <div class="card" style="padding:2rem;">
+                    <h3 style="color:var(--stb-blue);margin-bottom:1.5rem;">📝 Nouveau rendez-vous</h3>
+                    <form id="rdvForm" onsubmit="submitRDV(event)">
+                        <div class="form-group">
+                            <label for="rdvNom">Nom complet *</label>
+                            <input type="text" id="rdvNom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rdvTel">Téléphone *</label>
+                            <input type="tel" id="rdvTel" placeholder="99 999 999" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rdvEmail">Email</label>
+                            <input type="email" id="rdvEmail" placeholder="votre@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="rdvDate">Date et heure *</label>
+                            <input type="datetime-local" id="rdvDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rdvMotif">Motif du rendez-vous *</label>
+                            <select id="rdvMotif" required>
+                                <option value="">-- Sélectionnez un motif --</option>
+                                <option value="Conseil financier">💼 Conseil financier</option>
+                                <option value="Credit immobilier">🏠 Demande de crédit immobilier</option>
+                                <option value="Credit auto">🚗 Demande de crédit auto</option>
+                                <option value="Epargne">🏦 Épargne et investissement</option>
+                                <option value="Ouverture compte">📄 Ouverture de compte</option>
+                                <option value="Carte bancaire">💳 Demande de carte bancaire</option>
+                                <option value="Assurance">🛡️ Assurance</option>
+                                <option value="Reclamation">📋 Réclamation</option>
+                                <option value="Autre">📌 Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rdvMessage">Message (optionnel)</label>
+                            <textarea id="rdvMessage" placeholder="Informations complémentaires..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold" style="width:100%;padding:1rem;">📅 Prendre rendez-vous</button>
+                    </form>
+                </div>
+
+                <!-- Informations -->
+                <div>
+                    <div class="card" style="padding:2rem;">
+                        <h3 style="color:var(--stb-blue);margin-bottom:1rem;">ℹ️ Informations</h3>
+                        <ul style="list-style:none;padding:0;">
+                            <li style="padding:0.8rem 0;border-bottom:1px solid #f0f0f0;">✅ Confirmation par email</li>
+                            <li style="padding:0.8rem 0;border-bottom:1px solid #f0f0f0;">⏰ Durée : 30 minutes</li>
+                            <li style="padding:0.8rem 0;border-bottom:1px solid #f0f0f0;">📍 34, Rue Hédi Karray, Tunis</li>
+                            <li style="padding:0.8rem 0;">📞 Annulation : +216 71 23 28 99</li>
+                        </ul>
+                    </div>
+
+                    <div class="card" style="padding:2rem;">
+                        <h3 style="color:var(--stb-blue);margin-bottom:1rem;">📋 Motifs disponibles</h3>
+                        <ul style="list-style:none;padding:0;">
+                            <li style="padding:0.4rem 0;">💼 Conseil financier</li>
+                            <li style="padding:0.4rem 0;">🏠 Crédit immobilier</li>
+                            <li style="padding:0.4rem 0;">🚗 Crédit auto</li>
+                            <li style="padding:0.4rem 0;">🏦 Épargne et investissement</li>
+                            <li style="padding:0.4rem 0;">📄 Ouverture de compte</li>
+                            <li style="padding:0.4rem 0;">💳 Demande de carte bancaire</li>
+                            <li style="padding:0.4rem 0;">🛡️ Assurance</li>
+                        </ul>
+                    </div>
+
+                    <div style="text-align:center;padding:1rem;background:var(--stb-blue-gradient);border-radius:var(--radius-md);color:white;">
+                        <p style="font-size:0.9rem;opacity:0.8;">Vous avez déjà un rendez-vous ?</p>
+                        <a href="mesrdv.html" style="color:var(--stb-gold);font-weight:700;">📋 Consultez vos rendez-vous</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>🏦 STB BANK</h4>
+                <p style="opacity:0.7;font-size:0.9rem;">"Jamais une banque n'a autant fait pour son pays"</p>
+            </div>
+            <div>
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="cartes.html">💳 Cartes</a></li>
+                    <li><a href="offres.html">📊 Offres & Crédits</a></li>
+                    <li><a href="stdirect.html">📱 STB Direct</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="ticket.html">🎫 File d'attente</a></li>
+                    <li><a href="rendezvous.html">📅 Rendez-vous</a></li>
+                    <li><a href="contact.html">📞 Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>📞 +216 71 23 28 99</li>
+                    <li>✉️ contact@stbmanager.com</li>
+                    <li>📍 34, Rue Hédi Karray, Tunis</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="current-year">2026</span> STB BANK. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function submitRDV(event) {
+            event.preventDefault();
+
+            const nom = document.getElementById('rdvNom').value.trim();
+            const tel = document.getElementById('rdvTel').value.trim();
+            const email = document.getElementById('rdvEmail').value.trim();
+            const date = document.getElementById('rdvDate').value;
+            const motif = document.getElementById('rdvMotif').value;
+            const message = document.getElementById('rdvMessage').value.trim();
+
+            if (!nom || !tel || !date || !motif) {
+                showToast('⚠️ Veuillez remplir tous les champs obligatoires.', 'error');
+                return;
+            }
+
+            // Vérifier que la date est dans le futur
+            const now = new Date();
+            const selectedDate = new Date(date);
+            if (selectedDate < now) {
+                showToast('⚠️ Veuillez choisir une date future.', 'error');
+                return;
+            }
+
+            const rdv = RDVSystem.createRDV({
+                name: nom,
+                telephone: tel,
+                email: email,
+                date: date,
+                motif: motif,
+                message: message
+            });
+
+            showToast(`✅ Rendez-vous confirmé pour le ${formatDateTime(date)} !`, 'success');
+
+            document.getElementById('rdvForm').reset();
+
+            setTimeout(() => {
+                window.location.href = 'mesrdv.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

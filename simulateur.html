@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur de crédit - STB BANK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🏦</div>
+                <div>
+                    <div class="logo-text">STB <span>BANK</span></div>
+                    <span class="logo-sub">La banque qui pense à vous</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="cartes.html">Cartes</a>
+                <a href="offres.html">Offres & Crédits</a>
+                <a href="stdirect.html">STB Direct</a>
+                <a href="simulateur.html" class="active">Simulateur</a>
+                <a href="ticket.html">File d'attente</a>
+                <a href="rendezvous.html">Rendez-vous</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" style="padding-top:3rem;">
+            <div class="section-header fade-up">
+                <span class="badge">💰 Simulateur</span>
+                <h2>Simulez votre <span>crédit</span> en quelques secondes</h2>
+                <p>Calculez vos mensualités et le coût total de votre crédit</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+                <!-- Formulaire -->
+                <div class="card" style="padding:2rem;">
+                    <h3 style="color:var(--stb-blue);margin-bottom:1.5rem;">📊 Paramètres du crédit</h3>
+                    <form id="creditForm" onsubmit="simulateCredit(event)">
+                        <div class="form-group">
+                            <label for="creditMontant">Montant du crédit (TND) *</label>
+                            <input type="number" id="creditMontant" placeholder="Ex: 50000" min="100" value="50000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="creditDuree">Durée (mois) *</label>
+                            <select id="creditDuree" required>
+                                <option value="12">12 mois (1 an)</option>
+                                <option value="24">24 mois (2 ans)</option>
+                                <option value="36">36 mois (3 ans)</option>
+                                <option value="48">48 mois (4 ans)</option>
+                                <option value="60" selected>60 mois (5 ans)</option>
+                                <option value="72">72 mois (6 ans)</option>
+                                <option value="84">84 mois (7 ans)</option>
+                                <option value="96">96 mois (8 ans)</option>
+                                <option value="108">108 mois (9 ans)</option>
+                                <option value="120">120 mois (10 ans)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="creditTaux">Taux d'intérêt (%) *</label>
+                            <input type="number" id="creditTaux" placeholder="Ex: 8.5" step="0.01" min="0" value="8.5" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;padding:1rem;">📊 Simuler</button>
+                    </form>
+                </div>
+
+                <!-- Résultats -->
+                <div>
+                    <div class="card" id="resultContainer" style="display:none;padding:2rem;">
+                        <h3 style="color:var(--stb-blue);margin-bottom:1rem;">📈 Résultats</h3>
+                        <div class="simulator-result">
+                            <div class="result-item">
+                                <span class="result-label">Mensualité</span>
+                                <span class="result-value" id="resultMensualite">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Coût total du crédit</span>
+                                <span class="result-value" id="resultTotal">--</span>
+                            </div>
+                            <div class="result-item" style="border-bottom:none;">
+                                <span class="result-label">Intérêts totaux</span>
+                                <span class="result-value" id="resultInterets">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding:1.5rem;">
+                        <h3 style="color:var(--stb-blue);margin-bottom:0.8rem;">💡 Conseils</h3>
+                        <ul style="list-style:none;padding:0;">
+                            <li style="padding:0.5rem 0;border-bottom:1px solid #f0f0f0;">✅ Comparez les offres de plusieurs banques</li>
+                            <li style="padding:0.5rem 0;border-bottom:1px solid #f0f0f0;">💰 Choisissez une durée adaptée à vos capacités</li>
+                            <li style="padding:0.5rem 0;border-bottom:1px solid #f0f0f0;">📊 Le taux fixe offre une sécurité mensuelle</li>
+                            <li style="padding:0.5rem 0;">📋 Consultez un conseiller pour une étude personnalisée</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau d'amortissement -->
+            <div class="card" id="amortissementContainer" style="display:none;margin-top:2rem;padding:2rem;">
+                <h3 style="color:var(--stb-blue);margin-bottom:1rem;">📋 Tableau d'amortissement</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mois</th>
+                                <th style="text-align:right;">Mensualité</th>
+                                <th style="text-align:right;">Intérêts</th>
+                                <th style="text-align:right;">Capital</th>
+                                <th style="text-align:right;">Reste dû</th>
+                            </tr>
+                        </thead>
+                        <tbody id="amortissementBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>🏦 STB BANK</h4>
+                <p style="opacity:0.7;font-size:0.9rem;">"Jamais une banque n'a autant fait pour son pays"</p>
+            </div>
+            <div>
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="cartes.html">💳 Cartes</a></li>
+                    <li><a href="offres.html">📊 Offres & Crédits</a></li>
+                    <li><a href="stdirect.html">📱 STB Direct</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="ticket.html">🎫 File d'attente</a></li>
+                    <li><a href="rendezvous.html">📅 Rendez-vous</a></li>
+                    <li><a href="contact.html">📞 Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>📞 +216 71 23 28 99</li>
+                    <li>✉️ contact@stbmanager.com</li>
+                    <li>📍 34, Rue Hédi Karray, Tunis</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="current-year">2026</span> STB BANK. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function simulateCredit(event) {
+            event.preventDefault();
+
+            const montant = parseFloat(document.getElementById('creditMontant').value);
+            const duree = parseInt(document.getElementById('creditDuree').value);
+            const taux = parseFloat(document.getElementById('creditTaux').value);
+
+            if (!montant || montant <= 0) {
+                showToast('⚠️ Veuillez entrer un montant valide.', 'error');
+                return;
+            }
+
+            if (isNaN(taux) || taux < 0) {
+                showToast('⚠️ Veuillez entrer un taux d\'intérêt valide.', 'error');
+                return;
+            }
+
+            const result = CreditSimulator.calculate(montant, duree, taux);
+
+            // Afficher les résultats
+            document.getElementById('resultContainer').style.display = 'block';
+            document.getElementById('resultMensualite').textContent = result.mensualite.toFixed(2) + ' TND';
+            document.getElementById('resultTotal').textContent = result.total.toFixed(2) + ' TND';
+            document.getElementById('resultInterets').textContent = result.interets.toFixed(2) + ' TND';
+
+            // Générer le tableau d'amortissement
+            const amortissement = CreditSimulator.generateAmortissement(montant, duree, taux);
+            const body = document.getElementById('amortissementBody');
+            body.innerHTML = amortissement.map(row => `
+                <tr>
+                    <td>${row.mois}</td>
+                    <td style="text-align:right;">${row.mensualite.toFixed(2)}</td>
+                    <td style="text-align:right;">${row.interet.toFixed(2)}</td>
+                    <td style="text-align:right;">${row.capital.toFixed(2)}</td>
+                    <td style="text-align:right;">${row.reste.toFixed(2)}</td>
+                </tr>
+            `).join('');
+            document.getElementById('amortissementContainer').style.display = 'block';
+
+            // Scroll vers les résultats
+            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth' });
+
+            showToast('📊 Simulation réussie !', 'success');
+        }
+    </script>
+</body>
+</html>

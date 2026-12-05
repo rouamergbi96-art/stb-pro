@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File d'attente - STB BANK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎫</text></svg>">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🏦</div>
+                <div>
+                    <div class="logo-text">STB <span>BANK</span></div>
+                    <span class="logo-sub">La banque qui pense à vous</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="cartes.html">Cartes</a>
+                <a href="offres.html">Offres & Crédits</a>
+                <a href="stdirect.html">STB Direct</a>
+                <a href="simulateur.html">Simulateur</a>
+                <a href="ticket.html" class="active">File d'attente</a>
+                <a href="rendezvous.html">Rendez-vous</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" style="padding-top:3rem;">
+            <div class="section-header fade-up">
+                <span class="badge">🎫 File d'attente</span>
+                <h2>Prenez votre <span>ticket</span> en ligne</h2>
+                <p>Choisissez le bureau où vous souhaitez vous rendre et prenez votre place dans la file</p>
+            </div>
+
+            <div class="ticket-system">
+                <!-- Formulaire Client -->
+                <div class="card">
+                    <h3 style="color:var(--stb-blue);margin-bottom:1.5rem;">📝 Prendre un ticket</h3>
+                    <form id="ticketForm" onsubmit="takeTicket(event)">
+                        <div class="form-group">
+                            <label for="ticketName">Nom complet *</label>
+                            <input type="text" id="ticketName" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticketPhone">Téléphone *</label>
+                            <input type="tel" id="ticketPhone" placeholder="99 999 999" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticketBureau">Choisissez le bureau *</label>
+                            <select id="ticketBureau" required>
+                                <option value="">-- Sélectionnez un bureau --</option>
+                                <option value="guichet">🏢 Guichet (Opérations courantes)</option>
+                                <option value="chef">👔 Chef d'Agence (Décisions importantes)</option>
+                                <option value="souschef">👔 Sous-Chef d'Agence (Assistance)</option>
+                                <option value="charge">👔 Chargé Client (Conseil personnalisé)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticketMotif">Motif de la visite *</label>
+                            <select id="ticketMotif" required>
+                                <option value="">-- Sélectionnez un motif --</option>
+                                <option value="Depot/Retrait">💰 Dépôt/Retrait d'argent</option>
+                                <option value="Ouverture compte">📄 Ouverture de compte</option>
+                                <option value="Demande carte">💳 Demande de carte bancaire</option>
+                                <option value="Credit immobilier">🏠 Crédit immobilier</option>
+                                <option value="Credit auto">🚗 Crédit auto</option>
+                                <option value="Conseil financier">📊 Conseil financier</option>
+                                <option value="Assurance">🛡️ Assurance</option>
+                                <option value="Reclamation">📋 Réclamation</option>
+                                <option value="Autre">📌 Autre</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;padding:1rem;">🎫 Prendre mon ticket</button>
+                    </form>
+                </div>
+
+                <!-- Affichage Public -->
+                <div>
+                    <div class="card" style="background:var(--stb-blue-gradient);color:white;text-align:center;">
+                        <h3 style="color:white;margin-bottom:1rem;">📢 File d'attente en temps réel</h3>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                            <div style="background:rgba(255,255,255,0.1);padding:1rem;border-radius:var(--radius-sm);">
+                                <div style="font-size:0.8rem;opacity:0.7;">🏢 Guichet</div>
+                                <div style="font-size:1.5rem;font-weight:700;color:var(--stb-gold);" id="waitingGuichet">0</div>
+                            </div>
+                            <div style="background:rgba(255,255,255,0.1);padding:1rem;border-radius:var(--radius-sm);">
+                                <div style="font-size:0.8rem;opacity:0.7;">👔 Chef</div>
+                                <div style="font-size:1.5rem;font-weight:700;color:var(--stb-gold);" id="waitingChef">0</div>
+                            </div>
+                            <div style="background:rgba(255,255,255,0.1);padding:1rem;border-radius:var(--radius-sm);">
+                                <div style="font-size:0.8rem;opacity:0.7;">👔 Sous-Chef</div>
+                                <div style="font-size:1.5rem;font-weight:700;color:var(--stb-gold);" id="waitingSouschef">0</div>
+                            </div>
+                            <div style="background:rgba(255,255,255,0.1);padding:1rem;border-radius:var(--radius-sm);">
+                                <div style="font-size:0.8rem;opacity:0.7;">👔 Chargé</div>
+                                <div style="font-size:1.5rem;font-weight:700;color:var(--stb-gold);" id="waitingCharge">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="color:var(--stb-blue);margin-bottom:1rem;">🔄 Dernier ticket</h3>
+                        <div style="text-align:center;padding:1rem;">
+                            <div style="font-size:3rem;font-weight:900;color:var(--stb-gold);" id="lastTicket">--</div>
+                            <div style="color:var(--stb-gray-dark);font-size:0.9rem;" id="lastTicketInfo">Aucun ticket pour le moment</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN - Gestion des files -->
+            <div class="card" style="margin-top:2rem;">
+                <h3 style="color:var(--stb-blue);margin-bottom:1rem;">👨‍💼 Gestion des files (Administrateur)</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+                    <div style="padding:1rem;background:var(--stb-gray);border-radius:var(--radius-sm);">
+                        <h4 style="color:var(--stb-blue);">🏢 Guichet</h4>
+                        <div style="font-size:1.2rem;font-weight:700;" id="adminGuichet">0 en attente</div>
+                        <button class="btn btn-secondary" onclick="callNext('guichet')" style="margin-top:0.5rem;width:100%;padding:0.5rem;">📢 Appeler suivant</button>
+                        <button class="btn btn-danger" onclick="resetBureau('guichet')" style="margin-top:0.3rem;width:100%;padding:0.3rem;font-size:0.8rem;">🔄 Réinitialiser</button>
+                    </div>
+                    <div style="padding:1rem;background:var(--stb-gray);border-radius:var(--radius-sm);">
+                        <h4 style="color:var(--stb-blue);">👔 Chef</h4>
+                        <div style="font-size:1.2rem;font-weight:700;" id="adminChef">0 en attente</div>
+                        <button class="btn btn-secondary" onclick="callNext('chef')" style="margin-top:0.5rem;width:100%;padding:0.5rem;">📢 Appeler suivant</button>
+                        <button class="btn btn-danger" onclick="resetBureau('chef')" style="margin-top:0.3rem;width:100%;padding:0.3rem;font-size:0.8rem;">🔄 Réinitialiser</button>
+                    </div>
+                    <div style="padding:1rem;background:var(--stb-gray);border-radius:var(--radius-sm);">
+                        <h4 style="color:var(--stb-blue);">👔 Sous-Chef</h4>
+                        <div style="font-size:1.2rem;font-weight:700;" id="adminSouschef">0 en attente</div>
+                        <button class="btn btn-secondary" onclick="callNext('souschef')" style="margin-top:0.5rem;width:100%;padding:0.5rem;">📢 Appeler suivant</button>
+                        <button class="btn btn-danger" onclick="resetBureau('souschef')" style="margin-top:0.3rem;width:100%;padding:0.3rem;font-size:0.8rem;">🔄 Réinitialiser</button>
+                    </div>
+                    <div style="padding:1rem;background:var(--stb-gray);border-radius:var(--radius-sm);">
+                        <h4 style="color:var(--stb-blue);">👔 Chargé</h4>
+                        <div style="font-size:1.2rem;font-weight:700;" id="adminCharge">0 en attente</div>
+                        <button class="btn btn-secondary" onclick="callNext('charge')" style="margin-top:0.5rem;width:100%;padding:0.5rem;">📢 Appeler suivant</button>
+                        <button class="btn btn-danger" onclick="resetBureau('charge')" style="margin-top:0.3rem;width:100%;padding:0.3rem;font-size:0.8rem;">🔄 Réinitialiser</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste des tickets en attente -->
+            <div class="card" style="margin-top:2rem;">
+                <h3 style="color:var(--stb-blue);margin-bottom:1rem;">📋 Tickets en attente</h3>
+                <div id="waitingList">
+                    <p style="text-align:center;color:var(--stb-gray-dark);">Aucun ticket en attente</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>🏦 STB BANK</h4>
+                <p style="opacity:0.7;font-size:0.9rem;">"Jamais une banque n'a autant fait pour son pays"</p>
+            </div>
+            <div>
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="cartes.html">💳 Cartes</a></li>
+                    <li><a href="offres.html">📊 Offres & Crédits</a></li>
+                    <li><a href="stdirect.html">📱 STB Direct</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="ticket.html">🎫 File d'attente</a></li>
+                    <li><a href="rendezvous.html">📅 Rendez-vous</a></li>
+                    <li><a href="contact.html">📞 Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>📞 +216 71 23 28 99</li>
+                    <li>✉️ contact@stbmanager.com</li>
+                    <li>📍 34, Rue Hédi Karray, Tunis</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="current-year">2026</span> STB BANK. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ==================== TICKET SYSTEM LOGIC ====================
+
+        function takeTicket(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('ticketName').value.trim();
+            const phone = document.getElementById('ticketPhone').value.trim();
+            const bureau = document.getElementById('ticketBureau').value;
+            const motif = document.getElementById('ticketMotif').value;
+
+            if (!name || !phone || !bureau || !motif) {
+                showToast('⚠️ Veuillez remplir tous les champs.', 'error');
+                return;
+            }
+
+            const ticket = TicketSystem.createTicket({
+                name: name,
+                telephone: phone,
+                bureau: bureau,
+                motif: motif
+            });
+
+            showToast(`🎫 Ticket #${ticket.fullNumber} pris avec succès ! Vous êtes en position ${ticket.number} dans la file.`, 'success');
+
+            document.getElementById('ticketForm').reset();
+            updateUI();
+        }
+
+        function callNext(bureauId) {
+            const ticket = TicketSystem.callNext(bureauId);
+            if (ticket) {
+                showToast(`📢 Appel du ticket #${ticket.fullNumber} - ${ticket.name} au bureau ${getBureauLabel(bureauId)} !`, 'info');
+                updateUI();
+            } else {
+                showToast(`ℹ️ Aucun ticket en attente au bureau ${getBureauLabel(bureauId)}.`, 'info');
+            }
+        }
+
+        function resetBureau(bureauId) {
+            if (confirm(`⚠️ Réinitialiser la file du bureau ${getBureauLabel(bureauId)} ?`)) {
+                TicketSystem.resetBureau(bureauId);
+                showToast(`🔄 File du bureau ${getBureauLabel(bureauId)} réinitialisée.`, 'info');
+                updateUI();
+            }
+        }
+
+        function updateUI() {
+            const bureaux = ['guichet', 'chef', 'souschef', 'charge'];
+
+            // Mettre à jour les compteurs publics
+            bureaux.forEach(b => {
+                const waiting = TicketSystem.getWaitingTickets(b);
+                document.getElementById(`waiting${b.charAt(0).toUpperCase() + b.slice(1)}`).textContent = waiting.length;
+            });
+
+            // Mettre à jour l'admin
+            bureaux.forEach(b => {
+                const waiting = TicketSystem.getWaitingTickets(b);
+                const calling = TicketSystem.getCallingTickets(b);
+                const total = waiting.length + calling.length;
+                document.getElementById(`admin${b.charAt(0).toUpperCase() + b.slice(1)}`).textContent = total + ' en attente';
+            });
+
+            // Dernier ticket
+            const allTickets = TicketSystem.getTickets();
+            const lastTicket = allTickets.length > 0 ? allTickets[allTickets.length - 1] : null;
+            if (lastTicket) {
+                document.getElementById('lastTicket').textContent = lastTicket.fullNumber;
+                document.getElementById('lastTicketInfo').textContent = `${lastTicket.name} - ${lastTicket.bureauLabel}`;
+            }
+
+            // Liste des tickets en attente
+            const waitingAll = allTickets.filter(t => t.status === 'waiting' || t.status === 'calling');
+            const list = document.getElementById('waitingList');
+            if (waitingAll.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:var(--stb-gray-dark);">Aucun ticket en attente</p>';
+            } else {
+                list.innerHTML = waitingAll.map(t => `
+                    <div class="ticket-item">
+                        <span class="num">#${t.fullNumber}</span>
+                        <span>${t.name}</span>
+                        <span>${t.bureauLabel}</span>
+                        <span class="status ${t.status === 'calling' ? 'status-calling' : 'status-waiting'}">
+                            ${t.status === 'calling' ? '📢 En cours' : '⏳ En attente'}
+                        </span>
+                        ${t.status === 'calling' ? `<button class="btn btn-success" onclick="serveTicket('${t.id}')" style="padding:0.2rem 1rem;font-size:0.8rem;">✅ Servir</button>` : ''}
+                    </div>
+                `).join('');
+            }
+        }
+
+        function serveTicket(id) {
+            TicketSystem.serveTicket(id);
+            showToast('✅ Client servi avec succès !', 'success');
+            updateUI();
+        }
+
+        // Auto-refresh toutes les 3 secondes
+        setInterval(updateUI, 3000);
+
+        document.addEventListener('DOMContentLoaded', updateUI);
+
+        window.takeTicket = takeTicket;
+        window.callNext = callNext;
+        window.resetBureau = resetBureau;
+        window.serveTicket = serveTicket;
+    </script>
+</body>
+</html>

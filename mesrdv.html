@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes rendez-vous - STB BANK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🏦</div>
+                <div>
+                    <div class="logo-text">STB <span>BANK</span></div>
+                    <span class="logo-sub">La banque qui pense à vous</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="cartes.html">Cartes</a>
+                <a href="offres.html">Offres & Crédits</a>
+                <a href="stdirect.html">STB Direct</a>
+                <a href="simulateur.html">Simulateur</a>
+                <a href="ticket.html">File d'attente</a>
+                <a href="rendezvous.html">Rendez-vous</a>
+                <a href="mesrdv.html" class="active">Mes RDV</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" style="padding-top:3rem;">
+            <div class="section-header fade-up">
+                <span class="badge">📋 Mes RDV</span>
+                <h2>Gérez vos <span>rendez-vous</span></h2>
+                <p>Consultez, confirmez ou annulez vos rendez-vous programmés</p>
+            </div>
+
+            <!-- Filtres -->
+            <div style="display:flex;gap:0.8rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;">
+                <button class="btn btn-primary" onclick="filterRDV('all')" id="filterAll" style="padding:0.5rem 1.5rem;">📋 Tous</button>
+                <button class="btn btn-secondary" onclick="filterRDV('pending')" id="filterPending" style="padding:0.5rem 1.5rem;">⏳ En attente</button>
+                <button class="btn btn-secondary" onclick="filterRDV('confirmed')" id="filterConfirmed" style="padding:0.5rem 1.5rem;">✅ Confirmés</button>
+                <button class="btn btn-secondary" onclick="filterRDV('cancelled')" id="filterCancelled" style="padding:0.5rem 1.5rem;">❌ Annulés</button>
+            </div>
+
+            <!-- Statistiques -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:2rem;">
+                <div style="background:var(--stb-white);padding:1.5rem;border-radius:var(--radius-sm);text-align:center;box-shadow:var(--shadow-sm);">
+                    <div style="font-size:2rem;font-weight:700;color:var(--stb-blue);" id="statTotal">0</div>
+                    <div style="color:var(--stb-gray-dark);font-size:0.9rem;">Total</div>
+                </div>
+                <div style="background:var(--stb-white);padding:1.5rem;border-radius:var(--radius-sm);text-align:center;box-shadow:var(--shadow-sm);">
+                    <div style="font-size:2rem;font-weight:700;color:#ffc107;" id="statPending">0</div>
+                    <div style="color:var(--stb-gray-dark);font-size:0.9rem;">En attente</div>
+                </div>
+                <div style="background:var(--stb-white);padding:1.5rem;border-radius:var(--radius-sm);text-align:center;box-shadow:var(--shadow-sm);">
+                    <div style="font-size:2rem;font-weight:700;color:#28a745;" id="statConfirmed">0</div>
+                    <div style="color:var(--stb-gray-dark);font-size:0.9rem;">Confirmés</div>
+                </div>
+                <div style="background:var(--stb-white);padding:1.5rem;border-radius:var(--radius-sm);text-align:center;box-shadow:var(--shadow-sm);">
+                    <div style="font-size:2rem;font-weight:700;color:#dc3545;" id="statCancelled">0</div>
+                    <div style="color:var(--stb-gray-dark);font-size:0.9rem;">Annulés</div>
+                </div>
+            </div>
+
+            <!-- Liste des RDV -->
+            <div class="card" style="padding:2rem;">
+                <div id="rdvList">
+                    <p style="text-align:center;color:var(--stb-gray-dark);">Aucun rendez-vous trouvé</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>🏦 STB BANK</h4>
+                <p style="opacity:0.7;font-size:0.9rem;">"Jamais une banque n'a autant fait pour son pays"</p>
+            </div>
+            <div>
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="cartes.html">💳 Cartes</a></li>
+                    <li><a href="offres.html">📊 Offres & Crédits</a></li>
+                    <li><a href="stdirect.html">📱 STB Direct</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="ticket.html">🎫 File d'attente</a></li>
+                    <li><a href="rendezvous.html">📅 Rendez-vous</a></li>
+                    <li><a href="contact.html">📞 Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>📞 +216 71 23 28 99</li>
+                    <li>✉️ contact@stbmanager.com</li>
+                    <li>📍 34, Rue Hédi Karray, Tunis</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="current-year">2026</span> STB BANK. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let currentFilter = 'all';
+
+        function getMotifIcon(motif) {
+            const icons = {
+                'Conseil financier': '💼',
+                'Credit immobilier': '🏠',
+                'Credit auto': '🚗',
+                'Epargne': '🏦',
+                'Ouverture compte': '📄',
+                'Carte bancaire': '💳',
+                'Assurance': '🛡️',
+                'Reclamation': '📋',
+                'Autre': '📌'
+            };
+            return icons[motif] || '📌';
+        }
+
+        function renderRDV(filter = 'all') {
+            const rdvs = RDVSystem.getRDVs();
+
+            let filtered = rdvs;
+            if (filter !== 'all') {
+                filtered = rdvs.filter(r => r.status === filter);
+            }
+
+            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const container = document.getElementById('rdvList');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:2rem;color:var(--stb-gray-dark);">
+                        <span style="font-size:3rem;display:block;margin-bottom:1rem;">📭</span>
+                        <h3>Aucun rendez-vous trouvé</h3>
+                        <p>Prenez un rendez-vous dès maintenant !</p>
+                        <a href="rendezvous.html" class="btn btn-gold" style="margin-top:1rem;">📅 Prendre RDV</a>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = filtered.map(r => `
+                    <div class="rdv-item" style="display:flex;justify-content:space-between;align-items:center;padding:1rem;border-bottom:1px solid #f0f0f0;flex-wrap:wrap;gap:1rem;">
+                        <div>
+                            <div style="font-weight:600;color:var(--stb-blue);font-size:1.1rem;">${r.name}</div>
+                            <div style="color:var(--stb-gray-dark);font-size:0.9rem;">📅 ${formatDateTime(r.date)}</div>
+                            <div style="color:var(--stb-gray-dark);font-size:0.9rem;">${getMotifIcon(r.motif)} ${r.motif}</div>
+                            <div style="color:var(--stb-gray-dark);font-size:0.85rem;">📞 ${r.telephone} ${r.email ? '| ✉️ ' + r.email : ''}</div>
+                            ${r.message ? `<div style="color:var(--stb-gray-dark);font-size:0.85rem;font-style:italic;">📝 ${r.message}</div>` : ''}
+                            <div style="font-weight:600;font-size:0.9rem;margin-top:0.3rem;color:${r.status === 'confirmed' ? '#28a745' : r.status === 'cancelled' ? '#dc3545' : '#ffc107'};">
+                                ${r.status === 'confirmed' ? '✅ Confirmé' : r.status === 'cancelled' ? '❌ Annulé' : '⏳ En attente'}
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            ${r.status === 'pending' ? `
+                                <button class="btn btn-success" onclick="confirmRDV('${r.id}')" style="padding:0.3rem 1rem;font-size:0.8rem;">✅ Confirmer</button>
+                                <button class="btn btn-danger" onclick="cancelRDV('${r.id}')" style="padding:0.3rem 1rem;font-size:0.8rem;">❌ Annuler</button>
+                            ` : ''}
+                            ${r.status === 'confirmed' ? `
+                                <button class="btn btn-danger" onclick="cancelRDV('${r.id}')" style="padding:0.3rem 1rem;font-size:0.8rem;">❌ Annuler</button>
+                            ` : ''}
+                            <button class="btn btn-danger" onclick="deleteRDV('${r.id}')" style="padding:0.3rem 1rem;font-size:0.8rem;background:#dc3545;">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Statistiques
+            const stats = RDVSystem.getStats();
+            document.getElementById('statTotal').textContent = stats.all;
+            document.getElementById('statPending').textContent = stats.pending;
+            document.getElementById('statConfirmed').textContent = stats.confirmed;
+            document.getElementById('statCancelled').textContent = stats.cancelled;
+        }
+
+        function filterRDV(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('[id^="filter"]').forEach(btn => {
+                btn.className = 'btn btn-secondary';
+                btn.style.padding = '0.5rem 1.5rem';
+            });
+            const btnMap = {
+                'all': 'filterAll',
+                'pending': 'filterPending',
+                'confirmed': 'filterConfirmed',
+                'cancelled': 'filterCancelled'
+            };
+            const activeBtn = document.getElementById(btnMap[filter]);
+            if (activeBtn) {
+                activeBtn.className = 'btn btn-primary';
+                activeBtn.style.padding = '0.5rem 1.5rem';
+            }
+            renderRDV(filter);
+        }
+
+        function confirmRDV(id) {
+            if (confirm('Confirmer ce rendez-vous ?')) {
+                RDVSystem.confirmRDV(id);
+                showToast('✅ Rendez-vous confirmé !', 'success');
+                renderRDV(currentFilter);
+            }
+        }
+
+        function cancelRDV(id) {
+            if (confirm('Annuler ce rendez-vous ?')) {
+                RDVSystem.cancelRDV(id);
+                showToast('❌ Rendez-vous annulé.', 'info');
+                renderRDV(currentFilter);
+            }
+        }
+
+        function deleteRDV(id) {
+            if (confirm('⚠️ Supprimer définitivement ce rendez-vous ?')) {
+                RDVSystem.deleteRDV(id);
+                showToast('🗑️ Rendez-vous supprimé.', 'info');
+                renderRDV(currentFilter);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRDV('all');
+        });
+
+        window.filterRDV = filterRDV;
+        window.confirmRDV = confirmRDV;
+        window.cancelRDV = cancelRDV;
+        window.deleteRDV = deleteRDV;
+    </script>
+</body>
+</html>

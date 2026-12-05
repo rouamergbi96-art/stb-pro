@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartes STB BANK - Visa & Mastercard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🏦</div>
+                <div>
+                    <div class="logo-text">STB <span>BANK</span></div>
+                    <span class="logo-sub">La banque qui pense à vous</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="cartes.html" class="active">Cartes</a>
+                <a href="offres.html">Offres & Crédits</a>
+                <a href="stdirect.html">STB Direct</a>
+                <a href="simulateur.html">Simulateur</a>
+                <a href="ticket.html">File d'attente</a>
+                <a href="rendezvous.html">Rendez-vous</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" style="padding-top:3rem;">
+            <div class="section-header fade-up">
+                <span class="badge">💳 Nos Cartes</span>
+                <h2>Des cartes <span>adaptées</span> à votre profil</h2>
+                <p>Découvrez notre gamme complète de cartes bancaires Visa et Mastercard</p>
+            </div>
+
+            <!-- Filtres -->
+            <div style="display:flex;gap:0.8rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem;">
+                <button class="btn btn-primary" onclick="filterCards('all')" id="filterAll" style="padding:0.5rem 1.5rem;">Toutes</button>
+                <button class="btn btn-secondary" onclick="filterCards('visa')" id="filterVisa" style="padding:0.5rem 1.5rem;">💳 Visa</button>
+                <button class="btn btn-secondary" onclick="filterCards('mastercard')" id="filterMastercard" style="padding:0.5rem 1.5rem;">💳 Mastercard</button>
+                <button class="btn btn-secondary" onclick="filterCards('prepayee')" id="filterPrepayee" style="padding:0.5rem 1.5rem;">📱 Prépayées</button>
+            </div>
+
+            <!-- Grille des cartes -->
+            <div class="grid-cards" id="cardsGrid">
+                <!-- Les cartes seront générées par JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>🏦 STB BANK</h4>
+                <p style="opacity:0.7;font-size:0.9rem;">"Jamais une banque n'a autant fait pour son pays"</p>
+            </div>
+            <div>
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="cartes.html">💳 Cartes</a></li>
+                    <li><a href="offres.html">📊 Offres & Crédits</a></li>
+                    <li><a href="stdirect.html">📱 STB Direct</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="ticket.html">🎫 File d'attente</a></li>
+                    <li><a href="rendezvous.html">📅 Rendez-vous</a></li>
+                    <li><a href="contact.html">📞 Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>📞 +216 71 23 28 99</li>
+                    <li>✉️ contact@stbmanager.com</li>
+                    <li>📍 34, Rue Hédi Karray, Tunis</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="current-year">2026</span> STB BANK. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ==================== DONNÉES DES CARTES ====================
+        const cardsData = [{
+            id: 'platinum',
+            name: 'VISA Platinum Business',
+            type: 'visa',
+            badge: 'Premium',
+            image: 'images/visa-platinum.png',
+            description: 'Carte de paiement et de retrait très haut de gamme destinée à une clientèle privilégiée.',
+            fullDescription: `
+                <h4>📌 Présentation</h4>
+                <p>La VISA Platinum Business est une carte de paiement et de retrait très haut de gamme destinée à une clientèle privilégiée de personnes physiques ou morales pour le compte de leurs dirigeants.</p>
+
+                <h4>✨ Caractéristiques</h4>
+                <ul>
+                    <li>Des plafonds adaptés à vos besoins bien plus élevés que pour les cartes haut de gamme traditionnelles</li>
+                    <li>Règlement des achats en Tunisie et à l'étranger auprès de commerçants affiliés au réseau Visa</li>
+                    <li>Des réductions au niveau de certains prestataires de services bancaires (location de voitures, hôtels, voyage)</li>
+                </ul>
+
+                <h4>🎯 Privilèges</h4>
+                <ul>
+                    <li>Service multi-langues 24/7 « GCAS DE VISA » pour vous assister en cas d'incident</li>
+                    <li>Avantages et privilèges auprès d'un réseau d'enseignes très haut de gamme</li>
+                </ul>
+
+                <h4>🛡️ Assurances</h4>
+                <ul>
+                    <li>Couverture d'assistance et d'assurance à l'étranger jusqu'à 500 000$</li>
+                    <li>Assistance voyage en Tunisie à partir de 50 Km du domicile</li>
+                    <li>Assistance domiciliaire (plombier, électricité, serrurerie)</li>
+                    <li>Protection des achats effectués au moyen de la carte</li>
+                    <li>Extension de garantie pour les achats (365 jours)</li>
+                </ul>
+
+                <h4>📱 Services</h4>
+                <ul>
+                    <li>Accès gratuit au Visa IntelliLink pour la gestion de votre parc de cartes</li>
+                    <li>Application Mobile IOS et Android disponible gratuitement</li>
+                </ul>
+            `
+        }, {
+            id: 'ccash',
+            name: 'STB C-Cash',
+            type: 'prepayee',
+            badge: 'Prépayée',
+            image: 'images/ccash.png',
+            description: 'Carte prépayée VISA rechargeable, simple et sécurisée, non liée à un compte bancaire.',
+            fullDescription: `
+                <h4>📌 Présentation</h4>
+                <p>La Carte STB C-Cash est une carte prépayée VISA nationale RECHARGEABLE. Elle offre toutes les fonctionnalités de la carte de paiement bancaire classique sans être liée à un compte bancaire.</p>
+
+                <h4>✨ Caractéristiques</h4>
+                <ul>
+                    <li>Technologie "contactless" pour des paiements rapides</li>
+                    <li>Retrait d'argent auprès des DABs/GABs</li>
+                    <li>Règlement des achats en Tunisie chez les commerçants affiliés TPE</li>
+                    <li>Transactions sur internet en toute sécurité</li>
+                    <li>Recharge via Agence, STB Direct, STB Netcard</li>
+                </ul>
+
+                <h4>🎯 Avantages</h4>
+                <ul>
+                    <li>Maitrisez votre budget avec une enveloppe dédiée</li>
+                    <li>Gérez le budget de vos proches (enfant, conjoint)</li>
+                    <li>Sécurité supplémentaire pour vos achats en ligne</li>
+                    <li>Alternative en cas de besoin pour une dépense importante</li>
+                </ul>
+
+                <h4>✅ Éligibilité</h4>
+                <p>Toute personne physique sur présentation d'une pièce d'identité, sans besoin d'avoir un compte bancaire.</p>
+
+                <h4>📌 Comment bénéficier ?</h4>
+                <p>Présentez-vous à l'une de nos agences STB, elle vous sera délivrée instantanément avec un code confidentiel.</p>
+
+                <h4>🚨 En cas de perte ou de vol</h4>
+                <ul>
+                    <li>Centre d'opposition : +216 711 140 400</li>
+                    <li>Contacter directement l'une de nos agences STB</li>
+                </ul>
+            `
+        }, {
+            id: 'travel',
+            name: 'STB Travel',
+            type: 'mastercard',
+            badge: 'Voyage',
+            image: 'images/travel.png',
+            description: 'Carte Mastercard prépayée internationale pour gérer votre allocation voyage en toute sécurité.',
+            fullDescription: `
+                <h4>📌 Présentation</h4>
+                <p>La carte STB Travel est une carte Mastercard internationale de paiement et de retrait d'argent à l'étranger. Elle vous permet de gérer votre allocation voyage avec assistance et assurance.</p>
+
+                <h4>✨ Fonctionnalités</h4>
+                <ul>
+                    <li>Technologie "contactless" pour des paiements rapides</li>
+                    <li>Règlement des dépenses à l'étranger chez les commerçants affiliés Mastercard</li>
+                    <li>Retrait d'argent auprès des DABs/GABs à l'étranger</li>
+                    <li>Réservation d'hôtels sur Internet</li>
+                    <li>Perception du montant de la détaxe directement sur la carte</li>
+                </ul>
+
+                <h4>🎯 Avantages</h4>
+                <ul>
+                    <li>Gestion pratique et sécurisée de votre budget voyage</li>
+                    <li>Assistance et assurance voyage (couverture jusqu'à 50 000 DT)</li>
+                    <li>Sécurité renforcée avec alerte SMS (service "Marte")</li>
+                </ul>
+
+                <h4>🏆 Privilèges VIP</h4>
+                <ul>
+                    <li>Réduction sur toutes vos réservations d'hôtels ou de vols sur www.cleartrip.com</li>
+                    <li>Remise de 10% dans les villages de shopping OUTLET</li>
+                    <li>Offres exclusives sur l'application Mastercard Buy 1 Get 1</li>
+                    <li>Accès à www.priceless.com pour des expériences exceptionnelles</li>
+                </ul>
+
+                <h4>✅ Éligibilité</h4>
+                <p>Clients personnes physiques pouvant bénéficier de l'allocation touristique conformément à la réglementation des changes.</p>
+            `
+        }, {
+            id: 'epargne',
+            name: 'Carte Épargne',
+            type: 'visa',
+            badge: 'Épargne',
+            image: 'images/epargne.png',
+            description: 'Carte VISA nationale de retrait fonctionnant sur votre Compte Spécial Épargne.',
+            fullDescription: `
+                <h4>📌 Présentation</h4>
+                <p>La Carte Épargne est une carte VISA nationale de retrait fonctionnant sur votre Compte Spécial Épargne. Elle vous évite le déplacement à l'agence pour vos retraits urgents.</p>
+
+                <h4>✨ Fonctionnalités</h4>
+                <ul>
+                    <li>Retraits en espèces auprès de nos agences</li>
+                    <li>Retraits auprès des DAB/GAB de la STB jusqu'à 2 000 DT/jour</li>
+                    <li>Consultation du solde de votre compte Epargne</li>
+                </ul>
+
+                <h4>🎯 Avantages</h4>
+                <ul>
+                    <li>Disponibilité : Votre épargne est accessible à tout moment</li>
+                    <li>Gestion pratique via l'application DigiEpargne</li>
+                    <li>Des plafonds d'utilisation importants adaptés à vos besoins</li>
+                </ul>
+
+                <h4>✅ Éligibilité</h4>
+                <p>Titulaires de comptes CSE, majeurs et capables juridiquement.</p>
+
+                <h4>📌 Comment bénéficier ?</h4>
+                <ul>
+                    <li>Via l'application « STB Everywhere »</li>
+                    <li>En vous présentant à votre agence STB</li>
+                </ul>
+
+                <h4>🚨 En cas de perte ou de vol</h4>
+                <ul>
+                    <li>Bloquer instantanément via DigiEpargne</li>
+                    <li>Centre d'opposition : +216 80 100 115</li>
+                    <li>Contacter votre agence STB</li>
+                </ul>
+            `
+        }];
+
+        // ==================== FILTRES ====================
+        let currentFilter = 'all';
+
+        function filterCards(filter) {
+            currentFilter = filter;
+            // Mettre à jour les boutons
+            document.querySelectorAll('[id^="filter"]').forEach(btn => {
+                btn.className = 'btn btn-secondary';
+                btn.style.padding = '0.5rem 1.5rem';
+            });
+            const btnMap = {
+                'all': 'filterAll',
+                'visa': 'filterVisa',
+                'mastercard': 'filterMastercard',
+                'prepayee': 'filterPrepayee'
+            };
+            const activeBtn = document.getElementById(btnMap[filter]);
+            if (activeBtn) {
+                activeBtn.className = 'btn btn-primary';
+                activeBtn.style.padding = '0.5rem 1.5rem';
+            }
+            renderCards();
+        }
+
+        // ==================== RENDER CARDS ====================
+        function renderCards() {
+            const grid = document.getElementById('cardsGrid');
+            let filtered = cardsData;
+
+            if (currentFilter !== 'all') {
+                filtered = cardsData.filter(c => c.type === currentFilter);
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--stb-gray-dark);">
+                        <span style="font-size:3rem;display:block;margin-bottom:1rem;">🔍</span>
+                        <h3>Aucune carte trouvée</h3>
+                        <p>Essayez un autre filtre</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(card => `
+                <div class="card-item" onclick="openCardModal('${card.id}')">
+                    <div class="card-image">
+                        <img src="${card.image}" alt="${card.name}" style="max-height:120px;object-fit:contain;width:100%;padding:10px;">
+                        <span class="card-badge">${card.badge}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>${card.name}</h3>
+                        <div class="sub">${card.type === 'visa' ? '💳 Visa' : card.type === 'mastercard' ? '💳 Mastercard' : '📱 Prépayée'}</div>
+                        <p>${card.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== MODAL ====================
+        function openCardModal(id) {
+            const card = cardsData.find(c => c.id === id);
+            if (!card) return;
+
+            const content = `
+                <div class="modal-image">
+                    <img src="${card.image}" alt="${card.name}" style="max-height:150px;object-fit:contain;width:100%;padding:10px;">
+                </div>
+                <div class="modal-sub">${card.type.toUpperCase()} • ${card.badge}</div>
+                <h2>${card.name}</h2>
+                <div class="modal-body">
+                    ${card.fullDescription}
+                </div>
+                <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+                    <button class="btn btn-gold" onclick="closeModal();showToast('✅ Demande de carte envoyée avec succès !','success');" style="flex:1;">💳 Demander cette carte</button>
+                    <button class="btn btn-secondary" onclick="closeModal();" style="flex:1;background:#e5e7eb;color:var(--stb-text);">Fermer</button>
+                </div>
+            `;
+
+            openModal(content);
+        }
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCards();
+        });
+
+        // Exporter les fonctions globalement
+        window.filterCards = filterCards;
+        window.openCardModal = openCardModal;
+    </script>
+</body>
+</html>
